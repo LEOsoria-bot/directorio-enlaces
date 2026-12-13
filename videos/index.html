@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#192339">
 <meta name="robots" content="noindex, nofollow">
-<title>Directorio de videos · CEDIS Cerveza Modelo Tacámbaro</title>
+<title>Directorio de videos · Tableros · CEDIS Cerveza Modelo Tacámbaro</title>
 <style>
   :root{color-scheme:light;
     --navy:#192339; --navy-2:#222f4b; --gold:#d0ac45; --gold-soft:#f4ead0; --gold-dark:#a8892f;
@@ -39,15 +39,20 @@
   .chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
   main{max-width:1080px;margin:0 auto;padding:26px 20px 40px}
-  section.cat{margin-bottom:34px;scroll-margin-top:90px}
-  .cat-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--gold)}
-  .cat-head h2{font-size:20px;color:var(--navy)}
-  .cat-head .count{font-size:13px;color:var(--muted)}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:18px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
         display:flex;flex-direction:column;border-top:4px solid var(--navy);box-shadow:0 1px 2px rgba(25,35,57,.05)}
   .player{position:relative;background:#0e1422;aspect-ratio:16/9}
-  .player video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#0e1422}
+  .player video,.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#0e1422}
+  .grupo{margin-bottom:40px;scroll-margin-top:84px}
+  .grupo-head{display:flex;align-items:center;gap:14px;background:var(--navy);color:#fff;border-radius:var(--radius);
+        padding:16px 20px;margin-bottom:18px;border-left:6px solid var(--gold)}
+  .grupo-head h2{font-size:22px;line-height:1.2}
+  .grupo-head p{font-size:14px;color:#c9cfdb}
+  .grupo-head .count{margin-left:auto;font-size:13px;font-weight:700;color:var(--gold);white-space:nowrap}
+  .drive{align-self:flex-start;margin-top:4px;display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:10px;
+        border:1.5px solid var(--navy);color:var(--navy);font-weight:700;font-size:14px;text-decoration:none}
+  .drive:hover{background:var(--gold);border-color:var(--gold)}
   .dur{position:absolute;right:10px;top:10px;background:rgba(25,35,57,.88);color:#fff;font-size:12.5px;font-weight:700;
        padding:3px 9px;border-radius:999px;border:1px solid var(--gold);pointer-events:none;white-space:nowrap}
   .info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px}
@@ -83,7 +88,7 @@
     <div>
       <div class="eyebrow">CEDIS Cerveza Modelo Tacámbaro</div>
       <h1>Directorio de videos</h1>
-      <p class="sub">Videos que explican cómo se usan los formatos del almacén. Busca por nombre o tema y dale play aquí mismo.</p>
+      <p class="sub">Videos que explican cómo se usan los tableros del almacén: los físicos de piso y los digitales del Tablero Kanban. Busca por tema y dale play aquí mismo.</p>
     </div>
   </div>
 </header>
@@ -92,7 +97,7 @@
   <div class="tools-in">
     <label class="search" aria-label="Buscar videos">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Buscar: montacargas, limpieza, kanban, tarjeta roja…" autocomplete="off">
+      <input id="q" type="search" placeholder="Buscar: kanban, montacargas, rutas, conteo, extintores…" autocomplete="off">
     </label>
     <nav class="chips" id="chips" aria-label="Categorías"></nav>
   </div>
@@ -108,30 +113,35 @@
 
 <script>
 {
-/* Textos tomados del encabezado de cada formato que aparece en su video (13 dic 2026). */
-const CATEGORIAS = [
-  { id:"5s", nombre:"5S y orden" },
-  { id:"equipos", nombre:"Equipos" },
-  { id:"plan", nombre:"Seguimiento del plan" }
+/* Físicos: encabezado del formato en cada video (13 dic 2026). Digitales: portada de cada video en Drive (13 dic 2026). */
+const GRUPOS = [
+  { id:"fisicos", nombre:"Tableros físicos", desc:"Formatos impresos que se usan en piso." },
+  { id:"digitales", nombre:"Tableros digitales", desc:"Tablero Kanban en hoja de cálculo y sus formularios." }
 ];
 const VIDEOS = [
-  { cat:"5s", codigo:"", nombre:"Tarjeta roja 5S",
-    desc:"Instructivo visual del operador. Marca un objeto de la zona de merma para decidir qué se hace con él: tú la llenas y la pegas, y quien decide resuelve el destino en máximo 1 semana (6 días hábiles).",
-    archivo:"tarjeta-roja-5s", dur:"2:19" },
-  { cat:"5s", codigo:"T7", nombre:"Bitácora de limpieza · zona de merma",
-    desc:"Quien hace la tarea la anota en el momento y pone sus iniciales. Se llena a mano con plumón, en piso.",
-    archivo:"bitacora-de-limpieza", dur:"1:08" },
-  { cat:"equipos", codigo:"", nombre:"Montacargas y patines listos a las 7:00",
+  { g:"fisicos", codigo:"T1", nombre:"Kanban del plan",
+    desc:"Columnas Por hacer, En proceso, Hecho y Atorado. Las tarjetas se mueven en el pizarrón con imán o cinta.",
+    archivo:"tablero-kanban", dur:"2:40" },
+  { g:"fisicos", codigo:"", nombre:"Montacargas y patines listos a las 7:00",
     desc:"Mantenimiento autónomo: estado a la vista, checklist pre-turno y registro de paros.",
     archivo:"montacargas-y-patines", dur:"1:59" },
-  { cat:"plan", codigo:"T1", nombre:"Kanban del plan",
-    desc:"Columnas Por hacer, En proceso, Hecho y Atorado. Las tarjetas se mueven en el pizarrón con imán o cinta.",
-    archivo:"tablero-kanban", dur:"2:40" }
+  { g:"fisicos", codigo:"T7", nombre:"Bitácora de limpieza · zona de merma",
+    desc:"Quien hace la tarea la anota en el momento y pone sus iniciales. Se llena a mano con plumón, en piso.",
+    archivo:"bitacora-de-limpieza", dur:"1:08" },
+  { g:"fisicos", codigo:"", nombre:"Tarjeta roja 5S",
+    desc:"Instructivo visual del operador. Marca un objeto de la zona de merma para decidir qué se hace con él: tú la llenas y la pegas, y quien decide resuelve el destino en máximo 1 semana (6 días hábiles).",
+    archivo:"tarjeta-roja-5s", dur:"2:19" },
+  { g:"digitales", nombre:"Carga de rutas", desc:"Tablero Kanban · registro de la carga de rutas del día.", drive:"1YqUVsCaoCBk4rL8lCdW0MaP4bb2PHr6_" },
+  { g:"digitales", nombre:"Regreso de rutas y semana", desc:"Tablero Kanban · regreso de rutas y resumen de la semana.", drive:"1zy9tAewCYyZDgn96IHeHkyAFAS9up8qo" },
+  { g:"digitales", nombre:"Control de extintores", desc:"Tablero Kanban · control de extintores.", drive:"1-w6rVNkPgqb9BEstz-B-aW_LQu-ZCnh3" },
+  { g:"digitales", nombre:"Conteo de inventario · Parte 1", desc:"Tablero Kanban · conteo de inventario, primera parte.", drive:"1wtkEGdg8JL5KN9jia6cDoCTgzoWyfTCM" },
+  { g:"digitales", nombre:"Conteo de inventario · Parte 2", desc:"Tablero Kanban · conteo de inventario, segunda parte.", drive:"1BBufzdlfHsvpwbqOQCcFdcMWudVHrA8g" },
+  { g:"digitales", nombre:"Catálogos y reporte semanal", desc:"Tablero Kanban · catálogos y reporte semanal.", drive:"10aL7ISIzQ_MGmmic5bwTLEzNfm2EY35o" }
 ];
 
 const $ = s => document.querySelector(s);
 const main = $("#main"), chips = $("#chips"), q = $("#q"), empty = $("#empty");
-let catActiva = "todas";
+let activo = location.hash === "#digitales" ? "digitales" : location.hash === "#fisicos" ? "fisicos" : "todos";
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 function resalta(texto, term){
@@ -141,35 +151,35 @@ function resalta(texto, term){
   return esc(texto.slice(0,i)) + "<mark>" + esc(texto.slice(i,i+term.length)) + "</mark>" + esc(texto.slice(i+term.length));
 }
 function pintaChips(){
-  chips.innerHTML = [{id:"todas",nombre:"Todos"}, ...CATEGORIAS].map(c =>
-    `<button class="chip" type="button" data-cat="${c.id}" aria-pressed="${c.id===catActiva}">${esc(c.nombre)}</button>`).join("");
+  chips.innerHTML = [{id:"todos",nombre:"Todos"}, ...GRUPOS].map(c =>
+    `<button class="chip" type="button" data-g="${c.id}" aria-pressed="${c.id===activo}">${esc(c.nombre)}</button>`).join("");
+}
+function reproductor(v){
+  if(v.drive) return `<iframe src="https://drive.google.com/file/d/${esc(v.drive)}/preview" title="${esc(v.nombre)}" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+  return `<video controls playsinline preload="none" poster="${esc(v.archivo)}.jpg"><source src="${esc(v.archivo)}.mp4" type="video/mp4"></video><span class="dur">${esc(v.dur)}</span>`;
 }
 function pinta(){
   const term = norm(q.value.trim());
-  main.querySelectorAll("section.cat").forEach(s => s.remove());
+  main.querySelectorAll("section.grupo").forEach(s => s.remove());
   let total = 0;
-  CATEGORIAS.forEach(cat => {
-    if(catActiva !== "todas" && catActiva !== cat.id) return;
-    const items = VIDEOS.filter(v => v.cat === cat.id && (!term ||
-      norm([v.nombre, v.desc, v.codigo, cat.nombre].join(" ")).includes(term)));
+  GRUPOS.forEach(g => {
+    if(activo !== "todos" && activo !== g.id) return;
+    const lista = VIDEOS.filter(v => v.g === g.id);
+    const items = lista.filter(v => !term || norm([v.nombre, v.desc, v.codigo||"", g.nombre].join(" ")).includes(term));
     if(!items.length) return;
     total += items.length;
     const sec = document.createElement("section");
-    sec.className = "cat";
-    sec.innerHTML = `<div class="cat-head"><h2>${resalta(cat.nombre, term)}</h2>
+    sec.className = "grupo"; sec.id = g.id;
+    sec.innerHTML = `<div class="grupo-head"><div><h2>${resalta(g.nombre, term)}</h2><p>${esc(g.desc)}</p></div>
         <span class="count">${items.length} video${items.length>1?"s":""}</span></div>
       <div class="grid">${items.map(v => `
         <article class="card">
-          <div class="player">
-            <video controls playsinline preload="none" poster="${esc(v.archivo)}.jpg">
-              <source src="${esc(v.archivo)}.mp4" type="video/mp4">
-            </video>
-            <span class="dur">${esc(v.dur)}</span>
-          </div>
+          <div class="player">${reproductor(v)}</div>
           <div class="info">
-            <div class="tags">${v.codigo?`<span class="tag code">${esc(v.codigo)}</span>`:""}<span class="tag">${esc(cat.nombre)}</span></div>
+            <div class="tags"><span class="tag code">${lista.indexOf(v)+1}</span>${v.codigo?`<span class="tag code">${esc(v.codigo)}</span>`:""}<span class="tag">${esc(g.nombre)}</span></div>
             <h3>${resalta(v.nombre, term)}</h3>
             <p>${resalta(v.desc, term)}</p>
+            ${v.drive?`<a class="drive" href="https://drive.google.com/file/d/${esc(v.drive)}/view" target="_blank" rel="noopener noreferrer">Abrir en Drive ↗</a>`:""}
           </div>
         </article>`).join("")}</div>`;
     main.appendChild(sec);
@@ -178,10 +188,9 @@ function pinta(){
 }
 chips.addEventListener("click", ev => {
   const b = ev.target.closest(".chip"); if(!b) return;
-  catActiva = b.dataset.cat; pintaChips(); pinta();
+  activo = b.dataset.g; pintaChips(); pinta();
 });
 q.addEventListener("input", pinta);
-/* Al dar play a un video, pausa los demás */
 main.addEventListener("play", ev => {
   main.querySelectorAll("video").forEach(v => { if(v !== ev.target) v.pause(); });
 }, true);
