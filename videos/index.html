@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#192339">
+<meta name="robots" content="noindex, nofollow">
+<title>Directorio de videos · CEDIS Cerveza Modelo Tacámbaro</title>
+<style>
+  :root{color-scheme:light;
+    --navy:#192339; --navy-2:#222f4b; --gold:#d0ac45; --gold-soft:#f4ead0; --gold-dark:#a8892f;
+    --ink:#1b2233; --muted:#5d6678; --line:#e3e6ec; --bg:#f5f6f9; --card:#fff; --radius:14px}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.5;overflow-x:clip}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  header{background:var(--navy);color:#fff;position:relative}
+  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;
+       background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-dark))}
+  .hero{max-width:1080px;margin:0 auto;padding:28px 20px 30px;display:flex;align-items:center;gap:22px}
+  .logo{flex:0 0 auto;width:86px;height:86px;border-radius:50%;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  .logo img{width:100%;height:100%;display:block}
+  .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  h1{font-size:clamp(26px,4.2vw,38px);font-weight:700;margin:2px 0 6px;line-height:1.1}
+  .sub{color:#c9cfdb;font-size:15px;max-width:640px}
+
+  .tools{position:sticky;top:0;z-index:10;background:rgba(245,246,249,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .tools-in{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .search{flex:1 1 280px;position:relative}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+  .search input{width:100%;height:46px;border:1.5px solid var(--line);border-radius:999px;background:#fff;
+         padding:0 16px 0 42px;font-size:16px;color:var(--ink);outline:none}
+  .search input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(208,172,69,.18)}
+  nav.chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{height:38px;padding:0 16px;border-radius:999px;border:1.5px solid var(--navy);background:#fff;
+        color:var(--navy);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;font-family:inherit}
+  .chip[aria-pressed="true"]{background:var(--navy);color:#fff}
+  .chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  main{max-width:1080px;margin:0 auto;padding:26px 20px 40px}
+  section.cat{margin-bottom:34px;scroll-margin-top:90px}
+  .cat-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--gold)}
+  .cat-head h2{font-size:20px;color:var(--navy)}
+  .cat-head .count{font-size:13px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+        display:flex;flex-direction:column;border-top:4px solid var(--navy);box-shadow:0 1px 2px rgba(25,35,57,.05)}
+  .player{position:relative;background:#0e1422;aspect-ratio:16/9}
+  .player video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#0e1422}
+  .dur{position:absolute;right:10px;top:10px;background:rgba(25,35,57,.88);color:#fff;font-size:12.5px;font-weight:700;
+       padding:3px 9px;border-radius:999px;border:1px solid var(--gold);pointer-events:none;white-space:nowrap}
+  .info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-dark);
+       background:var(--gold-soft);padding:3px 9px;border-radius:999px}
+  .tag.code{background:var(--navy);color:#fff}
+  .card h3{font-size:18px;color:var(--navy);line-height:1.3}
+  .card p{font-size:14.5px;color:var(--muted)}
+  .empty{display:none;text-align:center;padding:50px 20px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+  mark{background:var(--gold-soft);color:inherit;border-radius:3px;padding:0 2px}
+
+  footer{background:var(--navy);color:#aab3c5;font-size:13px;text-align:center;padding:18px 20px;border-top:4px solid var(--gold)}
+  footer strong{color:var(--gold);font-weight:600}
+
+  @media (max-width:640px){
+    .hero{flex-direction:column;text-align:center;padding:22px 16px 24px;gap:14px}
+    .logo{width:74px;height:74px}
+    .sub{font-size:14px}
+    .tools-in{padding:10px 14px;gap:10px}
+    nav.chips{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+    nav.chips::-webkit-scrollbar{display:none}
+    main{padding:18px 14px 30px}
+    .grid{gap:14px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hero">
+    <div class="logo"><img src="logo.png" alt="Grupo Modelo México"></div>
+    <div>
+      <div class="eyebrow">CEDIS Cerveza Modelo Tacámbaro</div>
+      <h1>Directorio de videos</h1>
+      <p class="sub">Videos que explican cómo se usan los formatos del almacén. Busca por nombre o tema y dale play aquí mismo.</p>
+    </div>
+  </div>
+</header>
+
+<div class="tools">
+  <div class="tools-in">
+    <label class="search" aria-label="Buscar videos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Buscar: montacargas, limpieza, kanban, tarjeta roja…" autocomplete="off">
+    </label>
+    <nav class="chips" id="chips" aria-label="Categorías"></nav>
+  </div>
+</div>
+
+<main id="main">
+  <div class="empty" id="empty">No hay videos que coincidan con tu búsqueda.</div>
+</main>
+
+<footer>
+  <strong>CEDIS Cerveza Modelo Tacámbaro</strong> · Uso interno · Proyecto Dual · Mejora del control de almacén, inventarios y distribución
+</footer>
+
+<script>
+{
+/* Textos tomados del encabezado de cada formato que aparece en su video (13 dic 2026). */
+const CATEGORIAS = [
+  { id:"5s", nombre:"5S y orden" },
+  { id:"equipos", nombre:"Equipos" },
+  { id:"plan", nombre:"Seguimiento del plan" }
+];
+const VIDEOS = [
+  { cat:"5s", codigo:"", nombre:"Tarjeta roja 5S",
+    desc:"Instructivo visual del operador. Marca un objeto de la zona de merma para decidir qué se hace con él: tú la llenas y la pegas, y quien decide resuelve el destino en máximo 1 semana (6 días hábiles).",
+    archivo:"tarjeta-roja-5s", dur:"2:19" },
+  { cat:"5s", codigo:"T7", nombre:"Bitácora de limpieza · zona de merma",
+    desc:"Quien hace la tarea la anota en el momento y pone sus iniciales. Se llena a mano con plumón, en piso.",
+    archivo:"bitacora-de-limpieza", dur:"1:08" },
+  { cat:"equipos", codigo:"", nombre:"Montacargas y patines listos a las 7:00",
+    desc:"Mantenimiento autónomo: estado a la vista, checklist pre-turno y registro de paros.",
+    archivo:"montacargas-y-patines", dur:"1:59" },
+  { cat:"plan", codigo:"T1", nombre:"Kanban del plan",
+    desc:"Columnas Por hacer, En proceso, Hecho y Atorado. Las tarjetas se mueven en el pizarrón con imán o cinta.",
+    archivo:"tablero-kanban", dur:"2:40" }
+];
+
+const $ = s => document.querySelector(s);
+const main = $("#main"), chips = $("#chips"), q = $("#q"), empty = $("#empty");
+let catActiva = "todas";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function resalta(texto, term){
+  if(!term) return esc(texto);
+  const i = norm(texto).indexOf(term);
+  if(i < 0) return esc(texto);
+  return esc(texto.slice(0,i)) + "<mark>" + esc(texto.slice(i,i+term.length)) + "</mark>" + esc(texto.slice(i+term.length));
+}
+function pintaChips(){
+  chips.innerHTML = [{id:"todas",nombre:"Todos"}, ...CATEGORIAS].map(c =>
+    `<button class="chip" type="button" data-cat="${c.id}" aria-pressed="${c.id===catActiva}">${esc(c.nombre)}</button>`).join("");
+}
+function pinta(){
+  const term = norm(q.value.trim());
+  main.querySelectorAll("section.cat").forEach(s => s.remove());
+  let total = 0;
+  CATEGORIAS.forEach(cat => {
+    if(catActiva !== "todas" && catActiva !== cat.id) return;
+    const items = VIDEOS.filter(v => v.cat === cat.id && (!term ||
+      norm([v.nombre, v.desc, v.codigo, cat.nombre].join(" ")).includes(term)));
+    if(!items.length) return;
+    total += items.length;
+    const sec = document.createElement("section");
+    sec.className = "cat";
+    sec.innerHTML = `<div class="cat-head"><h2>${resalta(cat.nombre, term)}</h2>
+        <span class="count">${items.length} video${items.length>1?"s":""}</span></div>
+      <div class="grid">${items.map(v => `
+        <article class="card">
+          <div class="player">
+            <video controls playsinline preload="none" poster="${esc(v.archivo)}.jpg">
+              <source src="${esc(v.archivo)}.mp4" type="video/mp4">
+            </video>
+            <span class="dur">${esc(v.dur)}</span>
+          </div>
+          <div class="info">
+            <div class="tags">${v.codigo?`<span class="tag code">${esc(v.codigo)}</span>`:""}<span class="tag">${esc(cat.nombre)}</span></div>
+            <h3>${resalta(v.nombre, term)}</h3>
+            <p>${resalta(v.desc, term)}</p>
+          </div>
+        </article>`).join("")}</div>`;
+    main.appendChild(sec);
+  });
+  empty.style.display = total ? "none" : "block";
+}
+chips.addEventListener("click", ev => {
+  const b = ev.target.closest(".chip"); if(!b) return;
+  catActiva = b.dataset.cat; pintaChips(); pinta();
+});
+q.addEventListener("input", pinta);
+/* Al dar play a un video, pausa los demás */
+main.addEventListener("play", ev => {
+  main.querySelectorAll("video").forEach(v => { if(v !== ev.target) v.pause(); });
+}, true);
+pintaChips(); pinta();
+}
+</script>
+</body>
+</html>
